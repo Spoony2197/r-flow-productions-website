@@ -34,7 +34,7 @@ test('the hero film plays silently', async ({ page }) => {
 test('phones load the lighter hero film', async ({ page, isMobile }) => {
   await page.goto('/');
   const source = () => page.locator('video').evaluate((el: HTMLVideoElement) => el.currentSrc);
-  await expect.poll(source).toContain(isMobile ? 'hero-mobile.mp4' : 'hero-desktop.mp4');
+  await expect.poll(source).toContain(isMobile ? 'hero-reel-mobile.mp4' : 'hero-reel-desktop.mp4');
 });
 
 test('the hero film stays still with reduced motion', async ({ page }) => {

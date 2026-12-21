@@ -28,8 +28,8 @@ const Hero: React.FC = () => {
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/media/hero-desktop.mp4" type="video/mp4" />
+          <source src="/media/hero-reel-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/media/hero-reel-desktop.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/35 to-night/10 md:via-night/50" />
       </div>
