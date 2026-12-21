@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { FAQS } from '../data/faqs';
+import { FAQS, type FaqEntry } from '../data/faqs';
 
-const Faq: React.FC = () => {
+const Faq: React.FC<{ faqs?: readonly FaqEntry[] }> = ({ faqs = FAQS }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -10,7 +10,7 @@ const Faq: React.FC = () => {
       <div className="shell grid gap-10 md:grid-cols-12">
         <h2 className="font-display text-[clamp(2.1rem,4.4vw,4rem)] text-white md:col-span-4">Fair questions</h2>
         <div className="md:col-span-8">
-          {FAQS.map(({ question, answer }, index) => {
+          {faqs.map(({ question, answer }, index) => {
             const isOpen = openIndex === index;
             return (
               <div key={question} className="border-b border-white/25">

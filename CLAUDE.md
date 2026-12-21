@@ -1,7 +1,7 @@
 # Claude Code Instructions
 
 ## Project Overview
-R Flow Productions: marketing website for a video production company. It sells brand message films, social campaigns and ads to founders of established businesses. The site shows the offer without prices. Pages: Home, Work, What We Do (`/services`), Process (`/process`, "The R Flow Method"), About, Privacy, Terms.
+R Flow Productions: marketing website for a video production company. It sells brand message films, social campaigns and ads to founders of established businesses. The site shows the offer without prices. Pages: Home, Work, What We Do (`/services`), Brand Message Film (`/brand-message-film`), Process (`/process`, "The R Flow Method"), Rise From the Ashes (`/rise-from-the-ashes`, the gym film case study), About, Privacy, Terms.
 
 ## Tech Stack
 - Vite 5 + React 18 + TypeScript

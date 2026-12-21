@@ -1,3 +1,5 @@
+import { BRAND_FILM_PATH } from '../data/brandFilm';
+import { CASE_STUDY_PATH } from '../data/caseStudy';
 import { FAQS } from '../data/faqs';
 import { DOORS } from '../data/offer';
 import { canonicalUrl, DEFAULT_SHARE_IMAGE, getPageSeo, NOT_FOUND } from '../data/seo';
@@ -73,6 +75,8 @@ const faqPage: JsonLd = {
 const EXTRAS: Record<string, readonly JsonLd[]> = {
   '/': [video(FEATURED_FILM), faqPage],
   '/work': [FEATURED_FILM, ...FILMS].map(video),
+  [CASE_STUDY_PATH]: [video(FEATURED_FILM)],
+  [BRAND_FILM_PATH]: [service(DOORS[0].answer, DOORS[0].detail)],
   '/services': DOORS.map((door) => service(door.answer, door.detail)),
 };
 

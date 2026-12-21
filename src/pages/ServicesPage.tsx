@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import FinalCta from '../components/FinalCta';
 import PageIntro from '../components/PageIntro';
 import Process from '../components/Process';
@@ -33,6 +34,14 @@ const ServicesPage: React.FC = () => {
                     </li>
                   ))}
                 </ul>
+                {door.path && (
+                  <Link
+                    to={door.path}
+                    className="mt-6 inline-flex min-h-[44px] items-center text-lg font-bold underline underline-offset-4"
+                  >
+                    More about the {door.answer.toLowerCase()}
+                  </Link>
+                )}
               </div>
             </article>
           ))}

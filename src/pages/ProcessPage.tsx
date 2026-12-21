@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import FinalCta from '../components/FinalCta';
 import PageIntro from '../components/PageIntro';
+import { CASE_STUDY_PATH } from '../data/caseStudy';
 import { LAUNCH_STEPS, STORY_STEPS } from '../data/offer';
 import { METHOD_NAME } from '../data/site';
 
@@ -56,8 +57,12 @@ const ProcessPage: React.FC = () => (
           See{' '}
           <Link to="/services" className="font-bold underline underline-offset-4">
             what is included in a brand message film
-          </Link>{' '}
-          or{' '}
+          </Link>
+          ,{' '}
+          <Link to={CASE_STUDY_PATH} className="font-bold underline underline-offset-4">
+            follow one film from start to finish
+          </Link>
+          , or{' '}
           <Link to="/work" className="font-bold underline underline-offset-4">
             watch the films it led to
           </Link>

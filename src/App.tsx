@@ -1,13 +1,17 @@
 import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import { BRAND_FILM_PATH } from './data/brandFilm';
+import { CASE_STUDY_PATH } from './data/caseStudy';
 import { usePageHead } from './lib/usePageHead';
 import { useRouteEffects } from './lib/useRouteEffects';
 import AboutPage from './pages/AboutPage';
+import BrandFilmPage from './pages/BrandFilmPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import ProcessPage from './pages/ProcessPage';
+import RiseFromTheAshesPage from './pages/RiseFromTheAshesPage';
 import ServicesPage from './pages/ServicesPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import WorkPage from './pages/WorkPage';
@@ -31,6 +35,8 @@ function App() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/process" element={<ProcessPage />} />
+          <Route path={BRAND_FILM_PATH} element={<BrandFilmPage />} />
+          <Route path={CASE_STUDY_PATH} element={<RiseFromTheAshesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsOfServicePage />} />

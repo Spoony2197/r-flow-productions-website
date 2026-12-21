@@ -14,7 +14,7 @@ const Offer: React.FC = () => (
         {DOORS.map((door) => (
           <Link
             key={door.answer}
-            to="/services"
+            to={door.path ?? '/services'}
             className="group flex flex-col justify-between gap-6 bg-brand-maroon p-7 text-surface-cream transition-colors duration-200 hover:bg-surface-warm hover:text-night md:min-h-[400px] md:p-9"
           >
             <span>

@@ -1,33 +1,26 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { CASE_STUDY_PATH } from '../data/caseStudy';
 import { FEATURED_FILM } from '../data/work';
-import FilmPlayer from './ui/FilmPlayer';
+import FilmReveal from './ui/FilmReveal';
 
-const STRIP = 'polygon(38% 0%, 72% 0%, 62% 100%, 28% 100%)';
-const FULL = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
-
-/** Open: scrolling widens the film from an angled strip to the full frame. */
-const FeaturedFilm: React.FC = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'start 0.12'] });
-  const clipPath = useTransform(scrollYProgress, [0, 1], [STRIP, FULL]);
-
-  return (
-    <section id="film" className="bg-night">
-      <div ref={ref} className="bg-gradient-to-r from-brand-maroon from-50% to-surface-warm to-50%">
-        <motion.div className="open-film" style={{ clipPath }}>
-          <FilmPlayer film={FEATURED_FILM} className="aspect-video max-h-[92svh]" />
-        </motion.div>
+const FeaturedFilm: React.FC = () => (
+  <section id="film" className="bg-night">
+    <FilmReveal film={FEATURED_FILM} />
+    <div className="shell grid gap-6 py-12 md:grid-cols-12 md:py-16">
+      <h2 className="font-display text-4xl text-white md:col-span-7 md:text-6xl">{FEATURED_FILM.title}</h2>
+      <div className="md:col-span-5">
+        <p className="text-lg leading-relaxed text-surface-cream md:text-xl">{FEATURED_FILM.summary}</p>
+        <p className="mt-3 text-dark-200">{FEATURED_FILM.kind}</p>
+        <Link
+          to={CASE_STUDY_PATH}
+          className="mt-3 inline-flex min-h-[44px] items-center text-lg font-bold text-white underline underline-offset-4"
+        >
+          See how the story came together
+        </Link>
       </div>
-      <div className="shell grid gap-6 py-12 md:grid-cols-12 md:py-16">
-        <h2 className="font-display text-4xl text-white md:col-span-7 md:text-6xl">{FEATURED_FILM.title}</h2>
-        <div className="md:col-span-5">
-          <p className="text-lg leading-relaxed text-surface-cream md:text-xl">{FEATURED_FILM.summary}</p>
-          <p className="mt-3 text-dark-200">{FEATURED_FILM.kind}</p>
-        </div>
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default FeaturedFilm;

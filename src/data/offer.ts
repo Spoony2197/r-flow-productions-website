@@ -1,8 +1,12 @@
+import { BRAND_FILM_PATH } from './brandFilm';
+
 export interface Door {
   need: string;
   answer: string;
   detail: string;
   includes: readonly string[];
+  /** The page that covers this in full, once there is one. */
+  path?: string;
 }
 
 export const DOORS: readonly Door[] = [
@@ -17,6 +21,7 @@ export const DOORS: readonly Door[] = [
       'Interviews that feel like conversations',
       'Filming, editing, sound and color',
     ],
+    path: BRAND_FILM_PATH,
   },
   {
     need: 'We go quiet between big moments',

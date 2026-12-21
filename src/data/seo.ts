@@ -1,3 +1,5 @@
+import { BRAND_FILM_PATH } from './brandFilm';
+import { CASE_STUDY_PATH } from './caseStudy';
 import { SITE_URL } from './site';
 
 export interface PageSeo {
@@ -25,11 +27,25 @@ export const PAGES: readonly PageSeo[] = [
       'Watch documentary brand films, advisor profiles, and restaurant and beauty commercials by R Flow Productions, based in New York.',
   },
   {
+    path: CASE_STUDY_PATH,
+    name: 'Rise From the Ashes',
+    title: 'Rise From the Ashes: How We Made It | R Flow',
+    description:
+      'How R Flow Productions found the story inside Legends Martial Arts, made a documentary brand film, and cut it into a trailer and social campaign.',
+  },
+  {
     path: '/services',
     name: 'What We Do',
     title: 'Brand Story Video Production | R Flow Productions',
     description:
       'A brand message film, a social campaign and ads, all built from one story. See what is included and how a monthly partnership keeps it moving.',
+  },
+  {
+    path: BRAND_FILM_PATH,
+    name: 'Brand Message Film',
+    title: 'Brand Message Film for Founders | R Flow Productions',
+    description:
+      'A short film that says who you are and why your company matters. See the signs you need one, what is included and where it works for you.',
   },
   {
     path: '/process',

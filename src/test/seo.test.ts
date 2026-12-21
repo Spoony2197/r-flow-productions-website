@@ -41,6 +41,8 @@ describe('structured data', () => {
     expect(typesFor('/work').filter((type) => type === 'VideoObject')).toHaveLength(5);
     expect(typesFor('/services').filter((type) => type === 'Service')).toHaveLength(3);
     expect(typesFor('/process')).toContain('BreadcrumbList');
+    expect(typesFor('/brand-message-film')).toEqual(expect.arrayContaining(['Service', 'BreadcrumbList']));
+    expect(typesFor('/rise-from-the-ashes')).toEqual(expect.arrayContaining(['VideoObject', 'BreadcrumbList']));
   });
 
   test('every film has the fields Google requires', () => {

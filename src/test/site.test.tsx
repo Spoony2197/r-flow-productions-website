@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, test, vi } from 'vitest';
 import App from '../App';
+import { FILM_FAQS, FIT, INCLUDED, SIGNS, USES } from '../data/brandFilm';
+import { CUTS, HANDOFFS, KEYWORDS, MAKING_STEPS, STORY_BEATS } from '../data/caseStudy';
 import { FAQS } from '../data/faqs';
 import { DOORS, LAUNCH_STEPS, PARTNERSHIP, PHONE_STEPS, STORY_STEPS } from '../data/offer';
 import { BOOKING_URL, NAV_ITEMS } from '../data/site';
@@ -21,6 +23,8 @@ const ROUTES: readonly [string, RegExp][] = [
   ['/services', /one story/i],
   ['/process', /the r flow method/i],
   ['/about', /stories worth/i],
+  ['/rise-from-the-ashes', /rise from the ashes/i],
+  ['/brand-message-film', /brand message film/i],
   ['/no-such-page', /moved on/i],
   ['/privacy', /privacy policy/i],
   ['/terms', /terms of service/i],
@@ -112,6 +116,70 @@ describe('films', () => {
   });
 });
 
+describe('the film case study', () => {
+  const PATH = '/rise-from-the-ashes';
+
+  test('tells the story in order and credits every quote', () => {
+    renderAt(PATH);
+    [...MAKING_STEPS, ...STORY_BEATS].forEach(({ title }) =>
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
+    );
+    STORY_BEATS.forEach(({ quote }) => expect(screen.getByText(`“${quote}”`)).toBeInTheDocument());
+  });
+
+  test('answers all five keyword questions with a word and a line from the film', () => {
+    renderAt(PATH);
+    expect(KEYWORDS).toHaveLength(5);
+    KEYWORDS.forEach(({ word, question, quote }) => {
+      expect(screen.getByRole('heading', { name: word })).toBeInTheDocument();
+      expect(screen.getByText(question)).toBeInTheDocument();
+      expect(screen.getByText(`“${quote}”`)).toBeInTheDocument();
+    });
+  });
+
+  test('the piece count in the headline matches the pieces listed', () => {
+    renderAt(PATH);
+    const total = CUTS.reduce((sum, cut) => sum + cut.count, 0);
+    expect(total).toBe(18);
+    expect(screen.getByRole('heading', { name: /one film, eighteen pieces/i })).toBeInTheDocument();
+  });
+
+  test('claims no campaign result until there is one to report', () => {
+    const { container } = renderAt(PATH);
+    expect(container.textContent).not.toMatch(/\d+\s?%|more clients|new members in/i);
+  });
+
+  test('can be reached from the work and process pages', () => {
+    ['/work', '/process'].forEach((path) => {
+      const { container, unmount } = renderAt(path);
+      expect(container.querySelector(`main a[href="${PATH}"]`)).not.toBeNull();
+      unmount();
+    });
+  });
+});
+
+describe('the brand message film page', () => {
+  const PATH = '/brand-message-film';
+
+  test('promises exactly what the services page promises', () => {
+    expect(INCLUDED.map((item) => item.title)).toEqual(DOORS[0].includes);
+  });
+
+  test('shows the questions that matter for this film', () => {
+    renderAt(PATH);
+    expect(FILM_FAQS).toHaveLength(4);
+    FILM_FAQS.forEach(({ question }) => expect(screen.getByRole('button', { name: question })).toBeInTheDocument());
+  });
+
+  test('can be reached from the home and services pages', () => {
+    ['/', '/services'].forEach((path) => {
+      const { container, unmount } = renderAt(path);
+      expect(container.querySelector(`main a[href="${PATH}"]`)).not.toBeNull();
+      unmount();
+    });
+  });
+});
+
 describe('questions', () => {
   test('opens one answer at a time', async () => {
     const user = userEvent.setup();
@@ -127,7 +195,11 @@ describe('questions', () => {
 
 describe('brand voice', () => {
   test('copy avoids the framework’s forbidden language', () => {
-    const copy = JSON.stringify([DOORS, PARTNERSHIP, PHONE_STEPS, STORY_STEPS, LAUNCH_STEPS, FAQS, FILMS]);
+    const copy = JSON.stringify([
+      [DOORS, PARTNERSHIP, PHONE_STEPS, STORY_STEPS, LAUNCH_STEPS, FAQS, FILMS],
+      [CUTS, HANDOFFS, KEYWORDS, MAKING_STEPS, STORY_BEATS],
+      [FIT, INCLUDED, SIGNS, USES],
+    ]);
     expect(copy).not.toMatch(/\bcan[’']t\b|last chance|miss out|limited time|game.?changer|next level|crushing it/i);
   });
 });
