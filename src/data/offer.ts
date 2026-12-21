@@ -65,22 +65,43 @@ export interface ProcessItem {
   detail: string;
 }
 
-export const STORY_STEPS: readonly ProcessItem[] = [
+export interface StoryStep extends ProcessItem {
+  more: string;
+  outcome: string;
+  questions?: readonly string[];
+}
+
+export const STORY_STEPS: readonly StoryStep[] = [
   {
     title: 'Story Finding',
     detail: 'We talk, listen and research until we reach the part of your story others miss.',
+    more: 'We ask why you started, what nearly ended it and who was there. We talk with the people around you too, because the best part is often something you stopped noticing years ago.',
+    outcome: 'a clear picture of what makes you worth choosing.',
   },
   {
-    title: 'Outcome Keywords',
+    title: 'Brand Keywords',
     detail: 'We choose five words that hold what is most essential about you. Every decision answers to them.',
+    more: 'Each word comes from one honest question. When an idea looks good but doesn’t fit the words, we let it go. That is how the film stays yours.',
+    questions: [
+      'What moves you?',
+      'What sets you apart?',
+      'Who is this for?',
+      'How should they feel?',
+      'What should they do next?',
+    ],
+    outcome: 'five words your whole team can use, long after the film is done.',
   },
   {
     title: 'Character Selection',
     detail: 'We find the people who carry the story best. Often it is someone besides the founder.',
+    more: 'We look for someone who wants something and has had to work for it. Someone with more than one side. When people care about the person on screen, they care about the company behind them.',
+    outcome: 'the right voices, and a founder who feels ready.',
   },
   {
     title: 'Storyboards',
     detail: 'We shape the plot before filming, so every scene has a reason to be there.',
+    more: 'We decide where the story opens, what stands in the way and what changes by the end. We choose places that mean something, so the pictures speak as clearly as the people.',
+    outcome: 'a plan you have seen and agreed to before filming day.',
   },
 ];
 

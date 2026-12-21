@@ -4,14 +4,8 @@ import FilmCredit from '../components/FilmCredit';
 import FinalCta from '../components/FinalCta';
 import PageIntro from '../components/PageIntro';
 import { FILMS } from '../data/work';
-import { usePageMeta } from '../lib/usePageMeta';
 
 const WorkPage: React.FC = () => {
-  usePageMeta(
-    'Work | R Flow Productions',
-    'Documentary brand films, advisor profiles and product commercials by R Flow Productions.'
-  );
-
   return (
     <>
       <PageIntro lines={['Every film starts', 'with a person.']}>

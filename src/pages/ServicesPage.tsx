@@ -4,18 +4,12 @@ import FinalCta from '../components/FinalCta';
 import PageIntro from '../components/PageIntro';
 import Process from '../components/Process';
 import { DOORS, PARTNERSHIP } from '../data/offer';
-import { usePageMeta } from '../lib/usePageMeta';
 
 const ServicesPage: React.FC = () => {
-  usePageMeta(
-    'What We Do | R Flow Productions',
-    'A brand message film, a social campaign and ads, all built from one story, with a monthly partnership to keep it moving.'
-  );
-
   return (
     <>
       <PageIntro lines={['One story,', 'put to work.']}>
-        A brand message film comes first. Social and ads grow out of it, so every piece says the same true thing.
+        A brand message film comes first. You may know it as a brand story video. Social and ads grow out of it, so every piece says the same true thing.
       </PageIntro>
 
       <section className="bg-surface-warm text-night">

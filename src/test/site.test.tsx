@@ -19,7 +19,9 @@ const ROUTES: readonly [string, RegExp][] = [
   ['/', /your company grew/i],
   ['/work', /every film starts/i],
   ['/services', /one story/i],
+  ['/process', /the r flow method/i],
   ['/about', /stories worth/i],
+  ['/no-such-page', /moved on/i],
   ['/privacy', /privacy policy/i],
   ['/terms', /terms of service/i],
 ];
@@ -34,7 +36,7 @@ describe('routes', () => {
 
   test.each(ROUTES)('%s leaves out retired claims, audiences and prices', (path) => {
     const { container } = renderAt(path);
-    expect(container.textContent).not.toMatch(/630%|\$\d|tech compan|medical practitioner|hvac|roofing/i);
+    expect(container.textContent).not.toMatch(/630%|\$\d|tech compan|medical practitioner|hvac|roofing|muse/i);
   });
 
   test('keeps the SMS consent wording on every page', () => {
@@ -74,6 +76,21 @@ describe('page view tracking', () => {
     expect(fbq).toHaveBeenCalledTimes(1);
     expect(fbq).toHaveBeenCalledWith('track', 'PageView');
     delete window.fbq;
+  });
+});
+
+describe('the R Flow Method', () => {
+  test('shows all four story steps and three launch steps', () => {
+    renderAt('/process');
+    [...STORY_STEPS, ...LAUNCH_STEPS].forEach((step) =>
+      expect(screen.getByRole('heading', { name: step.title })).toBeInTheDocument()
+    );
+    expect(STORY_STEPS.map((step) => step.title)).toEqual([
+      'Story Finding',
+      'Brand Keywords',
+      'Character Selection',
+      'Storyboards',
+    ]);
   });
 });
 

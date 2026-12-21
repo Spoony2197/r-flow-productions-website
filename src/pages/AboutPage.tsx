@@ -1,14 +1,8 @@
 import React from 'react';
 import FinalCta from '../components/FinalCta';
 import PageIntro from '../components/PageIntro';
-import { usePageMeta } from '../lib/usePageMeta';
 
 const AboutPage: React.FC = () => {
-  usePageMeta(
-    'About | R Flow Productions',
-    'Sir-Tay Jackson brings a documentary filmmaker’s ear to the stories founders carry.'
-  );
-
   return (
     <>
       <PageIntro lines={['Stories worth', 'being told.']}>
@@ -42,7 +36,7 @@ const AboutPage: React.FC = () => {
             </p>
             <p className="font-display text-2xl md:text-3xl">You already have the story. Let’s help people feel it.</p>
             <p>
-              <span className="font-bold">Sir-Tay Jackson</span>, founder
+              <span className="font-bold">Sir-Tay Jackson</span>, founder. Based in New York.
             </p>
           </div>
         </div>

@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
           muted
           loop
           playsInline
-          preload={reduceMotion ? 'none' : 'auto'}
+          preload="metadata"
           aria-hidden="true"
           tabIndex={-1}
         >
@@ -37,11 +37,12 @@ const Hero: React.FC = () => {
       <div className="shell relative pb-10 pt-32 md:pb-12">
         <Rise
           as="h1"
+          immediate
           lines={['Your company grew.', 'Did your story?']}
           className="text-[clamp(2rem,9.4vw,2.6rem)] md:text-[clamp(3rem,5.9vw,6.25rem)] text-white"
         />
         <p className="lead mt-5 text-surface-cream">
-          We make brand message films for founders, then put them to work on your website, social and ads.
+          We make brand message videos for founders, then put them to work on your website, social and ads.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <BookLink />

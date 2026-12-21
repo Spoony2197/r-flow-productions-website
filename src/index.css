@@ -1,3 +1,25 @@
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Backup fonts sized to match Archivo, so text stays put while it loads. */
+@font-face {
+  font-family: 'Archivo Backup';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 98%;
+}
+
+@font-face {
+  font-family: 'Archivo Display Backup';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 800;
+  size-adjust: 119%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -54,7 +76,36 @@
   animation: open-strip 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
+/* Rise: headline lines come up from behind a mask, once. */
+@keyframes rise-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.rise-line {
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rise-delay, 0ms);
+}
+
+[data-rise='wait'] .rise-line {
+  transform: translateY(105%);
+}
+
+[data-rise='load'] .rise-line {
+  animation: rise-line 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) var(--rise-delay, 0ms) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rise-line {
+    animation: none !important;
+    transform: none !important;
+    transition: none;
+  }
+
+  .open-film {
+    clip-path: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }

@@ -41,8 +41,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Archivo', 'system-ui', 'sans-serif'],
-        display: ['Archivo', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'Archivo Backup', 'system-ui', 'sans-serif'],
+        display: ['Archivo', 'Archivo Display Backup', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'subtle': '0 2px 10px rgba(0, 0, 0, 0.04)',

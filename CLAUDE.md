@@ -1,7 +1,7 @@
 # Claude Code Instructions
 
 ## Project Overview
-R Flow Productions: marketing website for a video production company. It sells brand message films, social campaigns and ads to founders of established businesses. The site shows the offer without prices. Pages: Home, Work, What We Do (`/services`), About, Privacy, Terms.
+R Flow Productions: marketing website for a video production company. It sells brand message films, social campaigns and ads to founders of established businesses. The site shows the offer without prices. Pages: Home, Work, What We Do (`/services`), Process (`/process`, "The R Flow Method"), About, Privacy, Terms.
 
 ## Tech Stack
 - Vite 5 + React 18 + TypeScript
@@ -40,12 +40,14 @@ All four must pass before committing.
 - `src/data/`: all copy that repeats or lists (films, offer, FAQs, contact and booking links). Edit content here first.
 - `src/pages/`: one file per route
 - `src/components/`: page sections; `ui/` holds the shared pieces (`Rise`, `BookLink`, `FilmPlayer`)
-- `src/lib/`: page titles, scroll handling and Meta Pixel page views
+- `src/data/seo.ts`: every page title and description. Adding a page means adding it here, in `App.tsx`, and to the e2e paths; the sitemap follows on its own
+- `src/lib/`: head tags, structured data, scroll handling and Meta Pixel page views
+- `scripts/prerender.mjs`: writes each page as real HTML after the Vite builds, plus `404.html` and `sitemap.xml`
 - `public/media/`: hero loops, stills and portraits
 
 ## Theme
 - Cinematic dark: `night` (#0E0808), maroon (`brand-maroon`), warm cream (`surface-warm`), red (`brand-signal`) for buttons only
-- Font: Archivo, expanded for headlines (`font-display`)
+- Font: Archivo, self-hosted in `public/fonts`, expanded for headlines (`font-display`)
 - Motion: Rise, Open, Shift, Step, Press. Everything respects reduced motion.
 
 ## Do not remove
@@ -55,4 +57,4 @@ All four must pass before committing.
 ## Deployment
 - Hosted on Netlify (auto-deploys from GitHub `main` branch)
 - Build: `npm run build` → `dist/`
-- SPA redirect configured in `netlify.toml`
+- Pages are static HTML files. Unknown addresses get `404.html`; `/home` redirects to `/` in `netlify.toml`

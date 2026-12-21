@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PATHS = ['/', '/work', '/services', '/about', '/privacy', '/terms'];
+const PATHS = ['/', '/work', '/services', '/process', '/about', '/privacy', '/terms'];
 
 test.beforeEach(async ({ page }) => {
   // Keep test runs away from the live chat widget and Meta Pixel.
@@ -11,6 +11,9 @@ for (const path of PATHS) {
   test(`${path} loads, fits the screen and has no script errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) errors.push(message.text());
+    });
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const overflow = await page.evaluate(
@@ -41,12 +44,31 @@ test('the hero film stays still with reduced motion', async ({ page }) => {
   expect(await page.locator('video').evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
 });
 
-test('the Process link reaches its section from another page', async ({ page, isMobile }) => {
+test('moving between pages updates the title and canonical link', async ({ page, isMobile }) => {
   await page.goto('/about');
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('navigation', { name: isMobile ? 'Mobile' : 'Main' }).getByRole('link', { name: 'Process' }).click();
-  await expect(page).toHaveURL(/\/#process$/);
-  await expect(page.locator('#process')).toBeInViewport();
+  await expect(page).toHaveURL(/\/process$/);
+  await expect(page).toHaveTitle(/The R Flow Method/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://rflowproductions.com/process');
+});
+
+for (const path of PATHS) {
+  test(`${path} sends its real content before any script runs`, async ({ request }) => {
+    const html = await (await request.get(path)).text();
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toContain(`<link rel="canonical" href="https://rflowproductions.com${path}" />`);
+    expect(html).toContain('application/ld+json');
+    expect(html).not.toContain('<div id="root"></div>');
+  });
+}
+
+test('the headline is readable with JavaScript off', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/services');
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+  await context.close();
 });
 
 test('booking is visible without scrolling and points to the calendar', async ({ page }) => {

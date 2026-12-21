@@ -43,7 +43,7 @@ const Footer: React.FC = () => (
         </Link>
         .
       </p>
-      <p className="mt-5 text-sm text-dark-100">
+      <p className="mt-5 text-sm text-dark-100" suppressHydrationWarning>
         &copy; {new Date().getFullYear()} R Flow Productions. All rights reserved.
       </p>
     </div>

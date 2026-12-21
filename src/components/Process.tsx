@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { LAUNCH_STEPS, STORY_STEPS } from '../data/offer';
+import { METHOD_NAME } from '../data/site';
 import Rise from './ui/Rise';
 
 const Process: React.FC = () => (
@@ -9,6 +11,12 @@ const Process: React.FC = () => (
         lines={['We find the message', 'before the camera', 'comes out.']}
         className="text-[clamp(2.1rem,5.4vw,4.75rem)] text-white"
       />
+      <p className="lead mt-6 text-surface-cream">
+        We call it {METHOD_NAME}: four steps before filming, three after.{' '}
+        <Link to="/process" className="font-bold text-white underline underline-offset-4">
+          See the full process
+        </Link>
+      </p>
 
       <ol className="mt-12 grid gap-x-10 md:mt-20 md:grid-cols-2">
         {STORY_STEPS.map((step) => (

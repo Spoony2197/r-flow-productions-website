@@ -5,6 +5,11 @@ export interface FaqEntry {
 
 export const FAQS: readonly FaqEntry[] = [
   {
+    question: 'What is a brand message video?',
+    answer:
+      'It is a short film that says who you are, why you built the company and why it matters to the people you serve. You may also hear it called a brand story video or a founder story video. It usually lives on your website, and we cut it into shorter pieces for social and ads.',
+  },
+  {
     question: 'I’m not good on camera. Is that a problem?',
     answer:
       'Most people aren’t at their best reading a script, so we don’t use one. We have a conversation about something you know better than anyone. Your job is to answer honestly. Ours is to ask well.',

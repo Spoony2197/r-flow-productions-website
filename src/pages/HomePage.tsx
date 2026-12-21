@@ -8,14 +8,8 @@ import Offer from '../components/Offer';
 import Process from '../components/Process';
 import Question from '../components/Question';
 import SelectedWork from '../components/SelectedWork';
-import { usePageMeta } from '../lib/usePageMeta';
 
 const HomePage: React.FC = () => {
-  usePageMeta(
-    'R Flow Productions | Brand message films for founders',
-    'Your company grew. Did your story? Brand message films for founder-led companies, put to work on your website, social and ads.'
-  );
-
   return (
     <>
       <Hero />

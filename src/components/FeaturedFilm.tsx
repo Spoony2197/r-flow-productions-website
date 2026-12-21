@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { FEATURED_FILM } from '../data/work';
 import FilmPlayer from './ui/FilmPlayer';
 
@@ -9,14 +9,13 @@ const FULL = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
 /** Open: scrolling widens the film from an angled strip to the full frame. */
 const FeaturedFilm: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'start 0.12'] });
   const clipPath = useTransform(scrollYProgress, [0, 1], [STRIP, FULL]);
 
   return (
     <section id="film" className="bg-night">
       <div ref={ref} className="bg-gradient-to-r from-brand-maroon from-50% to-surface-warm to-50%">
-        <motion.div style={reduceMotion ? undefined : { clipPath }}>
+        <motion.div className="open-film" style={{ clipPath }}>
           <FilmPlayer film={FEATURED_FILM} className="aspect-video max-h-[92svh]" />
         </motion.div>
       </div>

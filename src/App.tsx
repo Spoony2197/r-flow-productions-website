@@ -1,15 +1,19 @@
 import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import { usePageHead } from './lib/usePageHead';
 import { useRouteEffects } from './lib/useRouteEffects';
 import AboutPage from './pages/AboutPage';
 import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import ProcessPage from './pages/ProcessPage';
 import ServicesPage from './pages/ServicesPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import WorkPage from './pages/WorkPage';
 
 function App() {
+  usePageHead();
   useRouteEffects();
 
   return (
@@ -26,9 +30,11 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/process" element={<ProcessPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsOfServicePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
