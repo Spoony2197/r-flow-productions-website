@@ -18,9 +18,9 @@ const SocialCampaignPage: React.FC = () => (
     <ServiceIncluded
       items={SOCIAL.included}
       image={{
-        src: '/media/rise-pads.jpg',
-        alt: 'Sharp throwing punches at the mitts Adam holds, in front of the Legends wall',
-        position: 'object-[50%_45%]',
+        src: '/media/rise-daughter.jpg',
+        alt: 'Sharp and his daughter side by side at golden hour, his hand resting on her basketball',
+        position: 'object-[50%_70%]',
       }}
     />
     <ShortAnatomy />
