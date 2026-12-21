@@ -1,6 +1,9 @@
 import React from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 
 const PrivacyPolicyPage: React.FC = () => {
+  usePageMeta('Privacy Policy | R Flow Productions', 'Privacy Policy for the R Flow Productions website and SMS messaging.');
+
   return (
     <div className="bg-surface-cream min-h-screen pt-32 pb-20">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">

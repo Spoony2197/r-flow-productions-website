@@ -1,14 +1,14 @@
 # Claude Code Instructions
 
 ## Project Overview
-R Flow Productions — marketing website for a video production company specializing in strategic video storytelling for tech companies and medical practitioners. Single-page site with sections for services, process, case studies, FAQ, founder bio, and CTAs.
+R Flow Productions: marketing website for a video production company. It sells brand message films, social campaigns and ads to founders of established businesses. The site shows the offer without prices. Pages: Home, Work, What We Do (`/services`), About, Privacy, Terms.
 
 ## Tech Stack
 - Vite 5 + React 18 + TypeScript
 - Tailwind CSS 3
-- Framer Motion (animations)
+- Framer Motion and react-intersection-observer (motion)
 - Lucide React (icons)
-- react-intersection-observer (scroll-triggered animations)
+- Vitest + Testing Library, Playwright (uses installed Chrome)
 
 ## Commands
 
@@ -18,51 +18,39 @@ R Flow Productions — marketing website for a video production company speciali
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
 | `npm run preview` | Preview production build |
-| `npx tsc --noEmit` | Type check |
+| `npm run typecheck` | Type check |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (run `npm run build` first) |
 
 ## Pre-Commit Checklist
 
 **Before ANY git commit, run these checks:**
 
 ```bash
-npx tsc --noEmit     # 1. TypeScript type checking
+npm run typecheck    # 1. TypeScript type checking
 npm run lint          # 2. ESLint
-npm run build         # 3. Build verification
+npm test              # 3. Unit tests
+npm run build         # 4. Build verification
 ```
 
-All three must pass before committing.
+All four must pass before committing.
 
 ## Project Structure
 
-```
-src/
-├── App.tsx                # Main app — assembles all page sections
-├── main.tsx               # React entry point
-├── index.css              # Global styles + Tailwind directives
-├── vite-env.d.ts          # Vite type declarations
-└── components/
-    ├── Header.tsx          # Navigation bar
-    ├── Hero.tsx            # Hero section with CTA
-    ├── Features.tsx        # Services/features grid
-    ├── Process.tsx         # How-it-works steps
-    ├── CaseStudy.tsx       # Portfolio/case study showcase
-    ├── Faq.tsx             # FAQ accordion
-    ├── FinalCta.tsx        # Bottom call-to-action
-    ├── Founder.tsx         # Founder bio section
-    ├── Footer.tsx          # Footer with links
-    ├── ScrollToTop.tsx     # Scroll-to-top button
-    └── ui/
-        ├── Button.tsx      # Reusable button component
-        ├── FeatureCard.tsx  # Feature card component
-        ├── ProcessStep.tsx  # Process step component
-        └── YouTubeEmbed.tsx # YouTube video embed
-```
+- `src/data/`: all copy that repeats or lists (films, offer, FAQs, contact and booking links). Edit content here first.
+- `src/pages/`: one file per route
+- `src/components/`: page sections; `ui/` holds the shared pieces (`Rise`, `BookLink`, `FilmPlayer`)
+- `src/lib/`: page titles, scroll handling and Meta Pixel page views
+- `public/media/`: hero loops, stills and portraits
 
 ## Theme
-Dark theme with blue/indigo primary accent:
-- Background: `dark-800` (#121212) to `dark-900` (#090909) gradient
-- Primary: `#4b66fc` (indigo-blue)
-- Fonts: Inter (sans), Playfair Display (serif)
+- Cinematic dark: `night` (#0E0808), maroon (`brand-maroon`), warm cream (`surface-warm`), red (`brand-signal`) for buttons only
+- Font: Archivo, expanded for headlines (`font-display`)
+- Motion: Rise, Open, Shift, Step, Press. Everything respects reduced motion.
+
+## Do not remove
+- The SMS consent text in the footer (needed for carrier approval)
+- The Meta Pixel and the chat widget in `index.html`
 
 ## Deployment
 - Hosted on Netlify (auto-deploys from GitHub `main` branch)

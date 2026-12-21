@@ -3,7 +3,63 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
   .font-display {
-    font-weight: 400;
+    font-stretch: 118%;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
+  }
+
+  .band {
+    @apply py-20 md:py-32;
+  }
+
+  .lead {
+    @apply max-w-[58ch] text-lg leading-relaxed md:text-xl;
+  }
+}
+
+/* Open: the hero footage widens from an angled strip to the full frame, once. */
+@keyframes open-strip {
+  from {
+    clip-path: polygon(46% 0, 74% 0, 56% 100%, 28% 100%);
+  }
+  to {
+    clip-path: polygon(-30% 0, 130% 0, 130% 100%, -30% 100%);
+  }
+}
+
+.open-strip {
+  animation: open-strip 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .open-strip {
+    animation: none;
   }
 }

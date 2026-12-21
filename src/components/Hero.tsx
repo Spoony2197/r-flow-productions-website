@@ -1,82 +1,58 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import Button from './ui/Button';
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import BookLink from './ui/BookLink';
+import Rise from './ui/Rise';
 
 const Hero: React.FC = () => {
-  return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 lg:pt-48 lg:pb-32 overflow-hidden">
-      {/* Background gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-dark-900/80 to-dark-800/40 z-10"></div>
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
 
-      {/* YouTube video background */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute inset-0 bg-dark-900/60 z-[1]"></div>
-        {/* Top gradient to mask YouTube channel branding */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-dark-900 to-transparent z-[2]"></div>
-        <iframe
-          className="absolute top-0 left-1/2 -translate-x-1/2 min-w-full min-h-full w-auto h-auto aspect-video pointer-events-none"
-          src="https://www.youtube.com/embed/-FoZVap5I4o?autoplay=1&mute=1&loop=1&playlist=-FoZVap5I4o&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
-          title="R Flow Productions background video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          style={{ border: 0 }}
-        />
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduceMotion) return;
+    // Some browsers block autoplay to save power. The poster frame stays in place.
+    video.play()?.catch(() => undefined);
+  }, [reduceMotion]);
+
+  return (
+    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-night md:bg-brand-maroon">
+      <div className="open-strip absolute inset-x-0 top-0 h-[64svh] md:h-full">
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          poster="/media/hero.jpg"
+          muted
+          loop
+          playsInline
+          preload={reduceMotion ? 'none' : 'auto'}
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/media/hero-desktop.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/35 to-night/10 md:via-night/50" />
       </div>
 
-      <div className="container relative mx-auto px-4 md:px-6 z-20">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+      <div className="shell relative pb-10 pt-32 md:pb-12">
+        <Rise
+          as="h1"
+          lines={['Your company grew.', 'Did your story?']}
+          className="text-[clamp(2rem,9.4vw,2.6rem)] md:text-[clamp(3rem,5.9vw,6.25rem)] text-white"
+        />
+        <p className="lead mt-5 text-surface-cream">
+          We make brand message films for founders, then put them to work on your website, social and ads.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <BookLink />
+          <a
+            href="#film"
+            className="inline-flex min-h-[56px] items-center border-2 border-surface-cream px-7 text-lg font-bold transition-colors duration-200 hover:bg-surface-cream hover:text-night"
           >
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-4">
-              Turn Your Expertise Into Market Authority Through Strategic Video Storytelling
-            </h1>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <p className="text-white/80 text-lg md:text-xl mb-8 leading-relaxed">
-              We partner with small and medium sized businesses to craft documentary-style videos that establish authority, increase sales, and build genuine connections with your ideal clients—using psychology-driven storytelling that sets you apart from the competition.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-8"
-          >
-            <div className="inline-block bg-brand-bright/20 px-4 py-2 rounded-full mb-6">
-              <span className="text-brand-bright font-semibold">
-                <span className="font-bold">30% client increase in 90 days</span> — Recent campaign results
-              </span>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <Button
-              variant="primary"
-              size="large"
-              onClick={() => window.open('https://calendly.com/sjackson2409/15min', '_blank', 'noopener,noreferrer')}
-            >
-              Book Your Strategy Session
-            </Button>
-            <p className="text-white/60 text-sm mt-3">No cookie-cutter videos. Just proven results.</p>
-          </motion.div>
+            Watch the film
+          </a>
         </div>
       </div>
-
-      {/* Bottom gradient transitions to light content */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface-muted to-transparent z-10"></div>
     </section>
   );
 };

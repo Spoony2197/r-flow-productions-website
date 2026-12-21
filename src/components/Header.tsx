@@ -1,169 +1,84 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import Button from './ui/Button';
+import { Link, useLocation } from 'react-router-dom';
+import { LOGO_SRC, NAV_ITEMS } from '../data/site';
+import BookLink from './ui/BookLink';
+
+const SCROLL_THRESHOLD = 24;
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (id: string) => {
-    setMobileMenuOpen(false);
-    if (location.pathname === '/') {
-      const element = document.getElementById(id);
-      if (element) {
-        window.scrollTo({
-          top: element.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      }
-    } else {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          window.scrollTo({
-            top: element.offsetTop - 80,
-            behavior: 'smooth'
-          });
-        }
-      }, 100);
-    }
-  };
+  useEffect(() => setIsMenuOpen(false), [pathname, hash]);
 
-  const linkClass = `text-sm transition-colors cursor-pointer ${
-    isScrolled ? 'text-dark-400 hover:text-brand-maroon' : 'text-white/80 hover:text-white'
-  }`;
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isMenuOpen]);
 
-  const activeLinkClass = `text-sm transition-colors cursor-pointer ${
-    isScrolled ? 'text-brand-maroon font-medium' : 'text-white font-medium'
-  }`;
+  // Only the home hero is dark enough for the logo to sit on a clear bar.
+  const isSolid = isScrolled || isMenuOpen || pathname !== '/';
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg py-3'
-          : 'bg-transparent py-5'
+      className={`fixed inset-x-0 top-0 z-50 text-surface-cream transition-colors duration-300 ${
+        isSolid ? 'bg-night' : 'bg-gradient-to-b from-night/80 to-transparent'
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <div className="flex items-center">
-          <Link to="/">
-            <img src="/R-Flow_LogoDesign (1).gif" alt="R Flow Productions Logo" className="h-8 mr-2" />
-          </Link>
-        </div>
+      <div className="shell flex h-[72px] items-center justify-between gap-4">
+        <Link to="/" aria-label="R Flow Productions home" className="shrink-0">
+          <img src={LOGO_SRC} alt="R Flow Productions" width={487} height={132} className="h-8 w-auto md:h-9" />
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
-          <a
-            onClick={() => handleNavClick('features')}
-            className={linkClass}
-          >
-            Why Us
-          </a>
-          <Link
-            to="/services"
-            className={location.pathname === '/services' ? activeLinkClass : linkClass}
-          >
-            Services
-          </Link>
-          <a
-            onClick={() => handleNavClick('process')}
-            className={linkClass}
-          >
-            Our Process
-          </a>
-          <a
-            onClick={() => handleNavClick('case-study')}
-            className={linkClass}
-          >
-            Results
-          </a>
-          <a
-            onClick={() => handleNavClick('faq')}
-            className={linkClass}
-          >
-            FAQ
-          </a>
-          <Button
-            onClick={() => window.open('https://calendly.com/sjackson2409/15min', '_blank', 'noopener,noreferrer')}
-            variant="primary"
-            size="small"
-          >
-            Book Strategy Session
-          </Button>
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {NAV_ITEMS.map(({ label, to }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={pathname === to ? 'page' : undefined}
+              className="py-3 font-semibold underline-offset-8 hover:underline aria-[current=page]:underline"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          className={`md:hidden p-2 ${isScrolled ? 'text-dark-500' : 'text-white'}`}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <BookLink size="small" />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center md:hidden"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-surface-border py-4">
-          <div className="container mx-auto px-4 flex flex-col space-y-4">
-            <a
-              onClick={() => handleNavClick('features')}
-              className="text-dark-400 hover:text-brand-maroon py-2 transition-colors cursor-pointer"
-            >
-              Why Us
-            </a>
-            <Link
-              to="/services"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`py-2 transition-colors ${
-                location.pathname === '/services'
-                  ? 'text-brand-maroon font-medium'
-                  : 'text-dark-400 hover:text-brand-maroon'
-              }`}
-            >
-              Services
+      {isMenuOpen && (
+        <nav id="mobile-menu" aria-label="Mobile" className="shell flex flex-col bg-night pb-8 pt-2 md:hidden">
+          {NAV_ITEMS.map(({ label, to }) => (
+            <Link key={to} to={to} onClick={() => setIsMenuOpen(false)} className="font-display py-3 text-4xl">
+              {label}
             </Link>
-            <a
-              onClick={() => handleNavClick('process')}
-              className="text-dark-400 hover:text-brand-maroon py-2 transition-colors cursor-pointer"
-            >
-              Our Process
-            </a>
-            <a
-              onClick={() => handleNavClick('case-study')}
-              className="text-dark-400 hover:text-brand-maroon py-2 transition-colors cursor-pointer"
-            >
-              Results
-            </a>
-            <a
-              onClick={() => handleNavClick('faq')}
-              className="text-dark-400 hover:text-brand-maroon py-2 transition-colors cursor-pointer"
-            >
-              FAQ
-            </a>
-            <Button
-              onClick={() => window.open('https://calendly.com/sjackson2409/15min', '_blank', 'noopener,noreferrer')}
-              variant="primary"
-              size="small"
-              className="w-full"
-            >
-              Book Strategy Session
-            </Button>
-          </div>
-        </div>
+          ))}
+        </nav>
       )}
     </header>
   );

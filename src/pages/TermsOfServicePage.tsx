@@ -1,6 +1,9 @@
 import React from 'react';
+import { usePageMeta } from '../lib/usePageMeta';
 
 const TermsOfServicePage: React.FC = () => {
+  usePageMeta('Terms of Service | R Flow Productions', 'Terms of Service for the R Flow Productions website and SMS messaging.');
+
   return (
     <div className="bg-surface-cream min-h-screen pt-32 pb-20">
       <div className="container mx-auto px-4 md:px-6 max-w-3xl">
@@ -28,8 +31,7 @@ const TermsOfServicePage: React.FC = () => {
             </h2>
             <p>
               R Flow Productions provides video production, editing, and
-              strategic video storytelling services for businesses, tech
-              companies, and medical practitioners. Details of specific services,
+              strategic video storytelling services for businesses. Details of specific services,
               deliverables, timelines, and pricing are agreed upon separately
               through individual project contracts or statements of work.
             </p>

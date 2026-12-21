@@ -1,42 +1,32 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import Process from './components/Process';
-import CaseStudy from './components/CaseStudy';
-import Faq from './components/Faq';
-import FinalCta from './components/FinalCta';
-import Founder from './components/Founder';
+import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import ServicesPage from './pages/ServicesPage';
+import Header from './components/Header';
+import { useRouteEffects } from './lib/useRouteEffects';
+import AboutPage from './pages/AboutPage';
+import HomePage from './pages/HomePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import ServicesPage from './pages/ServicesPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
-
-function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Features />
-      <Process />
-      <CaseStudy />
-      <Faq />
-      <FinalCta />
-      <Founder />
-    </>
-  );
-}
+import WorkPage from './pages/WorkPage';
 
 function App() {
+  useRouteEffects();
+
   return (
-    <div className="min-h-screen bg-surface-cream text-dark-500">
-      <ScrollToTop />
+    <div className="min-h-screen bg-night text-surface-cream">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-3 focus:text-night"
+      >
+        Skip to content
+      </a>
       <Header />
-      <main>
+      <main id="main">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsOfServicePage />} />
         </Routes>

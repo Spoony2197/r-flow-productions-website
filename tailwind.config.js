@@ -8,7 +8,9 @@ export default {
           maroon: '#660000',
           red: '#990000',
           bright: '#FF3333',
+          signal: '#C40F0F',
         },
+        night: '#0E0808',
         surface: {
           white: '#FFFFFF',
           cream: '#FAF9F7',
@@ -39,8 +41,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Outfit', 'system-ui', 'sans-serif'],
-        display: ['Archivo Black', 'system-ui', 'sans-serif'],
+        sans: ['Archivo', 'system-ui', 'sans-serif'],
+        display: ['Archivo', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'subtle': '0 2px 10px rgba(0, 0, 0, 0.04)',
