@@ -41,6 +41,7 @@ describe('structured data', () => {
     expect(typesFor('/work').filter((type) => type === 'VideoObject')).toHaveLength(5);
     expect(typesFor('/services').filter((type) => type === 'Service')).toHaveLength(3);
     expect(typesFor('/process')).toContain('BreadcrumbList');
+    ['/social-campaign', '/ads'].forEach((path) => expect(typesFor(path)).toContain('Service'));
     expect(typesFor('/brand-message-film')).toEqual(expect.arrayContaining(['Service', 'BreadcrumbList']));
     expect(typesFor('/rise-from-the-ashes')).toEqual(expect.arrayContaining(['VideoObject', 'BreadcrumbList']));
   });

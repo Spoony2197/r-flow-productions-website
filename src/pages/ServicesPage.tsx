@@ -34,12 +34,12 @@ const ServicesPage: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                {door.path && (
+                {door.page && (
                   <Link
-                    to={door.path}
+                    to={door.page.path}
                     className="mt-6 inline-flex min-h-[44px] items-center text-lg font-bold underline underline-offset-4"
                   >
-                    More about the {door.answer.toLowerCase()}
+                    {door.page.label}
                   </Link>
                 )}
               </div>

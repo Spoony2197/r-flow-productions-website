@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { USES } from '../../data/brandFilm';
+import { BRAND_FILM } from '../../data/brandFilm';
+import { ADS_PATH } from '../../data/ads';
 import { CASE_STUDY_PATH } from '../../data/caseStudy';
+import { SOCIAL_PATH } from '../../data/socialCampaign';
 import Rise from '../ui/Rise';
 
 const FilmExample: React.FC = () => (
@@ -9,7 +11,7 @@ const FilmExample: React.FC = () => (
     <div className="shell">
       <Rise lines={['Where it works', 'for you']} className="text-[clamp(2.1rem,5vw,4.25rem)]" />
       <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
-        {USES.map((use) => (
+        {BRAND_FILM.uses.map((use) => (
           <li key={use.title} className="border-t-2 border-night pt-6">
             <h3 className="font-display text-2xl">{use.title}</h3>
             <p className="mt-3 text-lg leading-relaxed">{use.detail}</p>
@@ -18,8 +20,12 @@ const FilmExample: React.FC = () => (
       </ul>
       <p className="lead mt-12">
         It is also where the rest begins. The{' '}
-        <Link to="/services" className="font-bold underline underline-offset-4">
-          social campaign and ads
+        <Link to={SOCIAL_PATH} className="font-bold underline underline-offset-4">
+          social campaign
+        </Link>{' '}
+        and{' '}
+        <Link to={ADS_PATH} className="font-bold underline underline-offset-4">
+          ads
         </Link>{' '}
         are cut from the same story.
       </p>

@@ -1,4 +1,6 @@
+import { ADS_PATH } from './ads';
 import { BRAND_FILM_PATH } from './brandFilm';
+import { SOCIAL_PATH } from './socialCampaign';
 
 export interface Door {
   need: string;
@@ -6,7 +8,7 @@ export interface Door {
   detail: string;
   includes: readonly string[];
   /** The page that covers this in full, once there is one. */
-  path?: string;
+  page?: { path: string; label: string };
 }
 
 export const DOORS: readonly Door[] = [
@@ -21,7 +23,7 @@ export const DOORS: readonly Door[] = [
       'Interviews that feel like conversations',
       'Filming, editing, sound and color',
     ],
-    path: BRAND_FILM_PATH,
+    page: { path: BRAND_FILM_PATH, label: 'More about the brand message film' },
   },
   {
     need: 'We go quiet between big moments',
@@ -33,6 +35,7 @@ export const DOORS: readonly Door[] = [
       'Vertical edits with captions',
       'A plan for what to post and when',
     ],
+    page: { path: SOCIAL_PATH, label: 'More about the social campaign' },
   },
   {
     need: 'The right people haven’t found us yet',
@@ -44,6 +47,7 @@ export const DOORS: readonly Door[] = [
       'Campaign setup and audience choices',
       'Clear reporting on what is working',
     ],
+    page: { path: ADS_PATH, label: 'More about our ads' },
   },
 ];
 

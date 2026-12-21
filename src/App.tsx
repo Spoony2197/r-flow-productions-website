@@ -1,10 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import { ADS_PATH } from './data/ads';
 import { BRAND_FILM_PATH } from './data/brandFilm';
 import { CASE_STUDY_PATH } from './data/caseStudy';
+import { SOCIAL_PATH } from './data/socialCampaign';
 import { usePageHead } from './lib/usePageHead';
 import { useRouteEffects } from './lib/useRouteEffects';
+import AdsPage from './pages/AdsPage';
 import AboutPage from './pages/AboutPage';
 import BrandFilmPage from './pages/BrandFilmPage';
 import HomePage from './pages/HomePage';
@@ -13,6 +16,7 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import ProcessPage from './pages/ProcessPage';
 import RiseFromTheAshesPage from './pages/RiseFromTheAshesPage';
 import ServicesPage from './pages/ServicesPage';
+import SocialCampaignPage from './pages/SocialCampaignPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import WorkPage from './pages/WorkPage';
 
@@ -36,6 +40,8 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/process" element={<ProcessPage />} />
           <Route path={BRAND_FILM_PATH} element={<BrandFilmPage />} />
+          <Route path={SOCIAL_PATH} element={<SocialCampaignPage />} />
+          <Route path={ADS_PATH} element={<AdsPage />} />
           <Route path={CASE_STUDY_PATH} element={<RiseFromTheAshesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />

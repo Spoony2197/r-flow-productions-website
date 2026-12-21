@@ -1,5 +1,7 @@
+import { ADS_PATH } from './ads';
 import { BRAND_FILM_PATH } from './brandFilm';
 import { CASE_STUDY_PATH } from './caseStudy';
+import { SOCIAL_PATH } from './socialCampaign';
 import { SITE_URL } from './site';
 
 export interface PageSeo {
@@ -46,6 +48,20 @@ export const PAGES: readonly PageSeo[] = [
     title: 'Brand Message Film for Founders | R Flow Productions',
     description:
       'A short film that says who you are and why your company matters. See the signs you need one, what is included and where it works for you.',
+  },
+  {
+    path: SOCIAL_PATH,
+    name: 'Social Campaign',
+    title: 'Social Video Campaigns from Your Story | R Flow',
+    description:
+      'Short vertical videos cut from your brand film, captioned and planned, so your story keeps showing up between big moments.',
+  },
+  {
+    path: ADS_PATH,
+    name: 'Ads',
+    title: 'Video Ads That Tell Your Story | R Flow Productions',
+    description:
+      'Ad versions of your strongest story moments, shown to the people you built your company for, with clear reporting on what is working.',
   },
   {
     path: '/process',

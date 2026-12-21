@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, test, vi } from 'vitest';
 import App from '../App';
-import { FILM_FAQS, FIT, INCLUDED, SIGNS, USES } from '../data/brandFilm';
+import { ADS } from '../data/ads';
+import { BRAND_FILM } from '../data/brandFilm';
+import { SOCIAL } from '../data/socialCampaign';
 import { CUTS, HANDOFFS, KEYWORDS, MAKING_STEPS, STORY_BEATS } from '../data/caseStudy';
 import { FAQS } from '../data/faqs';
 import { DOORS, LAUNCH_STEPS, PARTNERSHIP, PHONE_STEPS, STORY_STEPS } from '../data/offer';
@@ -25,6 +27,8 @@ const ROUTES: readonly [string, RegExp][] = [
   ['/about', /stories worth/i],
   ['/rise-from-the-ashes', /rise from the ashes/i],
   ['/brand-message-film', /brand message film/i],
+  ['/social-campaign', /social campaign/i],
+  ['/ads', /tell the story/i],
   ['/no-such-page', /moved on/i],
   ['/privacy', /privacy policy/i],
   ['/terms', /terms of service/i],
@@ -158,27 +162,32 @@ describe('the film case study', () => {
   });
 });
 
-describe('the brand message film page', () => {
-  const PATH = '/brand-message-film';
+const SERVICE_PAGES = [BRAND_FILM, SOCIAL, ADS] as const;
 
-  test('promises exactly what the services page promises', () => {
-    expect(INCLUDED.map((item) => item.title)).toEqual(DOORS[0].includes);
-  });
-
-  test('shows the questions that matter for this film', () => {
-    renderAt(PATH);
-    expect(FILM_FAQS).toHaveLength(4);
-    FILM_FAQS.forEach(({ question }) => expect(screen.getByRole('button', { name: question })).toBeInTheDocument());
-  });
-
-  test('can be reached from the home and services pages', () => {
-    ['/', '/services'].forEach((path) => {
-      const { container, unmount } = renderAt(path);
-      expect(container.querySelector(`main a[href="${PATH}"]`)).not.toBeNull();
-      unmount();
+describe.each(SERVICE_PAGES.map((page, index) => [page.path, page, DOORS[index]] as const))(
+  'the %s service page',
+  (path, page, door) => {
+    test('promises exactly what the services page promises', () => {
+      expect(door.page?.path).toBe(path);
+      expect(page.included.map((item) => item.title)).toEqual(door.includes);
     });
-  });
-});
+
+    test('shows every included item and the questions that matter for it', () => {
+      renderAt(path);
+      page.included.forEach(({ title }) => expect(screen.getByRole('heading', { name: title })).toBeInTheDocument());
+      expect(page.faqs).toHaveLength(page.faqQuestions.length);
+      page.faqs.forEach(({ question }) => expect(screen.getByRole('button', { name: question })).toBeInTheDocument());
+    });
+
+    test('can be reached from the home and services pages', () => {
+      ['/', '/services'].forEach((from) => {
+        const { container, unmount } = renderAt(from);
+        expect(container.querySelector(`main a[href="${path}"]`)).not.toBeNull();
+        unmount();
+      });
+    });
+  }
+);
 
 describe('questions', () => {
   test('opens one answer at a time', async () => {
@@ -198,7 +207,7 @@ describe('brand voice', () => {
     const copy = JSON.stringify([
       [DOORS, PARTNERSHIP, PHONE_STEPS, STORY_STEPS, LAUNCH_STEPS, FAQS, FILMS],
       [CUTS, HANDOFFS, KEYWORDS, MAKING_STEPS, STORY_BEATS],
-      [FIT, INCLUDED, SIGNS, USES],
+      SERVICE_PAGES,
     ]);
     expect(copy).not.toMatch(/\bcan[’']t\b|last chance|miss out|limited time|game.?changer|next level|crushing it/i);
   });

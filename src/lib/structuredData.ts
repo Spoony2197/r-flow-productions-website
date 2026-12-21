@@ -1,7 +1,9 @@
+import { ADS_PATH } from '../data/ads';
 import { BRAND_FILM_PATH } from '../data/brandFilm';
 import { CASE_STUDY_PATH } from '../data/caseStudy';
+import { SOCIAL_PATH } from '../data/socialCampaign';
 import { FAQS } from '../data/faqs';
-import { DOORS } from '../data/offer';
+import { DOORS, type Door } from '../data/offer';
 import { canonicalUrl, DEFAULT_SHARE_IMAGE, getPageSeo, NOT_FOUND } from '../data/seo';
 import { EMAIL, FOUNDER_NAME, PHONE_E164, SITE_NAME, SITE_URL, SOCIAL_PROFILES } from '../data/site';
 import { FEATURED_FILM, FILMS, type Film } from '../data/work';
@@ -62,6 +64,8 @@ const service = (name: string, description: string): JsonLd => ({
   provider: { '@id': BUSINESS_ID },
 });
 
+const serviceFor = (door: Door): JsonLd => service(door.answer, door.detail);
+
 const faqPage: JsonLd = {
   '@type': 'FAQPage',
   '@id': `${SITE_URL}/#faq`,
@@ -76,7 +80,9 @@ const EXTRAS: Record<string, readonly JsonLd[]> = {
   '/': [video(FEATURED_FILM), faqPage],
   '/work': [FEATURED_FILM, ...FILMS].map(video),
   [CASE_STUDY_PATH]: [video(FEATURED_FILM)],
-  [BRAND_FILM_PATH]: [service(DOORS[0].answer, DOORS[0].detail)],
+  ...Object.fromEntries(
+    [BRAND_FILM_PATH, SOCIAL_PATH, ADS_PATH].map((path) => [path, DOORS.filter((door) => door.page?.path === path).map(serviceFor)])
+  ),
   '/services': DOORS.map((door) => service(door.answer, door.detail)),
 };
 

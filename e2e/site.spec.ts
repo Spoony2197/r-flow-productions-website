@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PATHS = ['/', '/work', '/services', '/process', '/about', '/rise-from-the-ashes', '/brand-message-film', '/privacy', '/terms'];
+const PATHS = ['/', '/work', '/services', '/process', '/about', '/rise-from-the-ashes', '/brand-message-film', '/social-campaign', '/ads', '/privacy', '/terms'];
 
 test.beforeEach(async ({ page }) => {
   // Keep test runs away from the live chat widget and Meta Pixel.
